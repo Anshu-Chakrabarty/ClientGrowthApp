@@ -1,0 +1,2439 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Client Growth Portal — Call tracking, conversion tracking & GoHighLevel, done for you</title>
+    <meta name="description" content="We set up and run call tracking, conversion tracking, and the full GoHighLevel growth stack — so you always know what's working and where your next client came from." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+    <style>
+         :root {
+            --paper: #FFFFFF;
+            --paper-2: #F5F6F0;
+            /* warm off-white section */
+            --paper-3: #EEF0E7;
+            --ink: #232422;
+            /* charcoal from logo, softened a touch */
+            --ink-2: #4B4E47;
+            /* secondary text */
+            --gray: #8C8F88;
+            /* PORTAL gray */
+            --green: #8DB72E;
+            /* GROWTH lime */
+            --green-deep: #6F9220;
+            --green-bright: #A6CC1E;
+            /* highlighted node */
+            --green-tint: #EEF4DB;
+            /* pale wash */
+            --line: #E4E7DD;
+            --line-2: #D2D6C8;
+            --maxw: 1180px;
+            --r: 14px;
+            --r-sm: 10px;
+            --ease: cubic-bezier(.22, .61, .36, 1);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+        
+        html {
+            scroll-behavior: smooth
+        }
+        
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: "Source Sans 3", system-ui, sans-serif;
+            font-size: 17px;
+            line-height: 1.62;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        
+         ::selection {
+            background: var(--green);
+            color: #fff
+        }
+        
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+        
+        img {
+            max-width: 100%;
+            display: block
+        }
+        
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: inherit
+        }
+        
+         :focus-visible {
+            outline: 2px solid var(--green-deep);
+            outline-offset: 3px;
+            border-radius: 4px
+        }
+        
+        .wrap {
+            width: 100%;
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding: 0 28px
+        }
+        
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: "Montserrat", sans-serif;
+            font-weight: 700;
+            line-height: 1.08;
+            letter-spacing: -.02em;
+            color: var(--ink)
+        }
+        
+        .accent {
+            color: var(--green-deep)
+        }
+        
+        .eyebrow {
+            font-family: "Montserrat";
+            font-weight: 600;
+            font-size: .72rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--green-deep)
+        }
+        
+        .num {
+            font-variant-numeric: tabular-nums
+        }
+        /* buttons */
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            font-family: "Montserrat";
+            font-weight: 600;
+            font-size: .92rem;
+            border-radius: 9px;
+            padding: 13px 22px;
+            transition: transform .18s var(--ease), background .2s, box-shadow .2s, border-color .2s;
+            white-space: nowrap
+        }
+        
+        .btn svg {
+            width: 16px;
+            height: 16px
+        }
+        
+        .btn-primary {
+            background: var(--ink);
+            color: #fff
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            background: #000
+        }
+        
+        .btn-green {
+            background: var(--green);
+            color: #fff;
+            box-shadow: 0 6px 16px -8px rgba(141, 183, 46, .7)
+        }
+        
+        .btn-green:hover {
+            transform: translateY(-2px);
+            background: var(--green-deep)
+        }
+        
+        .btn-out {
+            border: 1.5px solid var(--line-2);
+            color: var(--ink)
+        }
+        
+        .btn-out:hover {
+            border-color: var(--ink);
+            transform: translateY(-2px)
+        }
+        /* nav */
+        
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, .86);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid transparent;
+            transition: border-color .3s
+        }
+        
+        nav.scrolled {
+            border-bottom: 1px solid var(--line)
+        }
+        
+        .nav-in {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 78px
+        }
+        
+        .brand img {
+            height: 60px;
+            width: auto;
+            display: block
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 32px
+        }
+        
+        .nav-links a {
+            font-family: "Source Sans 3";
+            font-weight: 600;
+            font-size: .96rem;
+            color: var(--ink-2);
+            transition: color .2s
+        }
+        
+        .nav-links a:hover {
+            color: var(--ink)
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 16px
+        }
+        
+        .hamburger {
+            display: none;
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--line-2);
+            border-radius: 9px;
+            align-items: center;
+            justify-content: center
+        }
+        
+        .hamburger svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--ink)
+        }
+        
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            padding: 8px 28px 22px;
+            border-bottom: 1px solid var(--line);
+            background: var(--paper)
+        }
+        
+        .mobile-menu a {
+            padding: 13px 0;
+            font-family: "Montserrat";
+            font-weight: 600;
+            color: var(--ink-2);
+            border-bottom: 1px solid var(--line)
+        }
+        
+        .mobile-menu .btn {
+            margin-top: 16px;
+            justify-content: center
+        }
+        /* hero */
+        
+        .hero {
+            display: grid;
+            grid-template-columns: 1.04fr .96fr;
+            gap: 60px;
+            align-items: center;
+            padding: 74px 0 78px
+        }
+        
+        .hero h1 {
+            font-size: clamp(2.3rem, 4.6vw, 3.55rem);
+            margin: 20px 0 22px
+        }
+        
+        .hero .lead {
+            font-size: 1.18rem;
+            color: var(--ink-2);
+            max-width: 36ch;
+            margin-bottom: 30px
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 44px
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 42px;
+            flex-wrap: wrap;
+            padding-top: 30px;
+            border-top: 1px solid var(--line)
+        }
+        
+        .hero-stats .s .n {
+            font-family: "Montserrat";
+            font-weight: 700;
+            font-size: 1.75rem;
+            color: var(--ink);
+            line-height: 1
+        }
+        
+        .hero-stats .s .n .u {
+            color: var(--green-deep)
+        }
+        
+        .hero-stats .s .l {
+            font-size: .86rem;
+            color: var(--gray);
+            margin-top: 6px
+        }
+        /* hero visual — attribution map built from the logo network */
+        
+        .figure {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: var(--r);
+            box-shadow: 0 30px 60px -34px rgba(35, 36, 34, .22);
+            overflow: hidden
+        }
+        
+        .figure-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--line)
+        }
+        
+        .figure-head .ttl {
+            font-family: "Montserrat";
+            font-weight: 600;
+            font-size: .82rem;
+            color: var(--ink-2)
+        }
+        
+        .figure-head .live {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-family: "Montserrat";
+            font-weight: 600;
+            font-size: .66rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--green-deep)
+        }
+        
+        .figure-head .live .d {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--green)
+        }
+        
+        .figure-svg {
+            padding: 6px 8px 0
+        }
+        
+        .figure-foot {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            border-top: 1px solid var(--line)
+        }
+        
+        .figure-foot .cell {
+            padding: 16px 18px;
+            border-right: 1px solid var(--line)
+        }
+        
+        .figure-foot .cell:last-child {
+            border-right: none
+        }
+        
+        .figure-foot .k {
+            font-size: .72rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--gray);
+            font-family: "Montserrat";
+            font-weight: 600
+        }
+        
+        .figure-foot .v {
+            font-family: "Montserrat";
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--ink);
+            margin-top: 4px
+        }
+        
+        .figure-foot .v small {
+            font-size: .8rem;
+            color: var(--green-deep);
+            font-weight: 600
+        }
+        
+        .map-node circle {
+            fill: #fff;
+            stroke: var(--ink);
+            stroke-width: 2
+        }
+        
+        .map-node.hub circle {
+            fill: var(--green);
+            stroke: var(--green-deep)
+        }
+        
+        .map-node text {
+            font-family: "Montserrat";
+            font-weight: 600;
+            font-size: 11px;
+            fill: var(--ink-2)
+        }
+        
+        .map-spoke {
+            stroke: var(--line-2);
+            stroke-width: 1.5
+        }
+        
+        .map-spoke.live {
+            stroke: var(--green);
+            stroke-width: 2
+        }
+        
+        .map-ring {
+            stroke: var(--ink);
+            stroke-width: 2;
+            fill: none;
+            opacity: .18
+        }
+        /* sections */
+        
+        .section {
+            padding: 104px 0
+        }
+        
+        .section.alt {
+            background: var(--paper-2)
+        }
+        
+        .s-head {
+            max-width: 62ch;
+            margin-bottom: 56px
+        }
+        
+        .s-head.center {
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center
+        }
+        
+        .s-head h2 {
+            font-size: clamp(1.85rem, 3.4vw, 2.6rem);
+            margin: 14px 0 16px
+        }
+        
+        .s-head p {
+            color: var(--ink-2);
+            font-size: 1.1rem
+        }
+        /* trusted */
+        
+        .trusted {
+            padding: 34px 0
+        }
+        
+        .trusted .lab {
+            text-align: center;
+            font-family: "Montserrat";
+            font-weight: 600;
+            font-size: .74rem;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--gray);
+            margin-bottom: 22px
+        }
+        
+        .trusted-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 52px;
+            flex-wrap: wrap
+        }
+        
+        .trusted-row span {
+            font-family: "Montserrat";
+            font-weight: 700;
+            font-size: 1.18rem;
+            color: var(--gray);
+            opacity: .7;
+            letter-spacing: -.01em
+        }
+        /* features */
+        
+        .feat {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--line);
+            border: 1px solid var(--line);
+            border-radius: var(--r);
+            overflow: hidden
+        }
+        
+        .feat .cell {
+            background: var(--paper);
+            padding: 34px 30px;
+            transition: background .25s
+        }
+        
+        .feat .cell:hover {
+            background: var(--paper-2)
+        }
+        
+        .feat .gl {
+            width: 34px;
+            height: 34px;
+            margin-bottom: 20px;
+            color: var(--ink)
+        }
+        
+        .feat .gl svg {
+            width: 34px;
+            height: 34px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+        
+        .feat .cell:hover .gl {
+            color: var(--green-deep)
+        }
+        
+        .feat h3 {
+            font-size: 1.18rem;
+            margin-bottom: 10px
+        }
+        
+        .feat p {
+            color: var(--ink-2);
+            font-size: .97rem
+        }
+        
+        .feat .cell.note {
+            background: var(--ink);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center
+        }
+        
+        .feat .cell.note:hover {
+            background: var(--ink)
+        }
+        
+        .feat .cell.note h3 {
+            color: #fff
+        }
+        
+        .feat .cell.note p {
+            color: #cfd2cb
+        }
+        
+        .feat .cell.note .gl {
+            color: var(--green)
+        }
+        /* process */
+        
+        .proc {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 34px;
+            position: relative
+        }
+        
+        .proc .step {
+            position: relative
+        }
+        
+        .proc .step .n {
+            font-family: "Montserrat";
+            font-weight: 700;
+            font-size: .9rem;
+            color: var(--green-deep);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px
+        }
+        
+        .proc .step .n::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--line);
+            width: 60px
+        }
+        
+        .proc .step h3 {
+            font-size: 1.28rem;
+            margin-bottom: 11px
+        }
+        
+        .proc .step p {
+            color: var(--ink-2);
+            font-size: .99rem
+        }
+        /* roi */
+        
+        .roi {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            gap: 48px;
+            align-items: center;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: var(--r);
+            padding: 44px;
+            box-shadow: 0 26px 56px -36px rgba(35, 36, 34, .2)
+        }
+        
+        .field {
+            margin-bottom: 30px
+        }
+        
+        .field .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 12px
+        }
+        
+        .field label {
+            font-family: "Montserrat";
+            font-weight: 600;
+            font-size: .95rem
+        }
+        
+        .field .val {
+            font-family: "Montserrat";
+            font-weight: 700;
+            color: var(--green-deep);
+            font-size: 1.05rem
+        }
+        
+        input[type=range] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 5px;
+            border-radius: 5px;
+            background: var(--line-2);
+            cursor: pointer
+        }
+        
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #fff;
+            border: 3px solid var(--green);
+            box-shadow: 0 2px 8px rgba(35, 36, 34, .18);
+            transition: transform .15s
+        }
+        
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.12)
+        }
+        
+        input[type=range]::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #fff;
+            border: 3px solid var(--green);
+            cursor: pointer
+        }
+        
+        .roi .out {
+            background: var(--paper-2);
+            border: 1px solid var(--line);
+            border-radius: var(--r-sm);
+            padding: 32px;
+            text-align: center
+        }
+        
+        .roi .out .rl {
+            font-family: "Montserrat";
+            font-weight: 600;
+            font-size: .72rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--gray)
+        }
+        
+        .roi .out .big {
+            font-family: "Montserrat";
+            font-weight: 700;
+            font-size: clamp(2.3rem, 5vw, 3.2rem);
+            color: var(--green-deep);
+            line-height: 1;
+            margin: 8px 0
+        }
+        
+        .roi .out .sub {
+            color: var(--ink-2);
+            font-size: .94rem;
+            margin-bottom: 24px
+        }
+        
+        .roi .out .row {
+            display: flex;
+            justify-content: space-between;
+            padding: 13px 0;
+            border-top: 1px solid var(--line);
+            font-size: .94rem
+        }
+        
+        .roi .out .row .k {
+            color: var(--ink-2)
+        }
+        
+        .roi .out .row .v {
+            font-family: "Montserrat";
+            font-weight: 700
+        }
+        
+        .disc {
+            font-size: .78rem;
+            color: var(--gray);
+            margin-top: 16px;
+            line-height: 1.45
+        }
+        /* testimonials */
+        
+        .testi {
+            position: relative;
+            border: 1px solid var(--line);
+            border-radius: var(--r);
+            padding: 50px;
+            background: var(--paper)
+        }
+        
+        .testi .quote-mark {
+            font-family: "Montserrat";
+            font-weight: 700;
+            font-size: 3rem;
+            color: var(--green);
+            line-height: .6
+        }
+        
+        .testi-item {
+            display: none
+        }
+        
+        .testi-item.on {
+            display: block;
+            animation: fade .6s var(--ease)
+        }
+        
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: translateY(8px)
+            }
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+        
+        .testi-item p.q {
+            font-family: "Montserrat";
+            font-weight: 600;
+            font-size: clamp(1.2rem, 2.3vw, 1.6rem);
+            line-height: 1.4;
+            color: var(--ink);
+            margin: 14px 0 26px
+        }
+        
+        .who {
+            display: flex;
+            align-items: center;
+            gap: 14px
+        }
+        
+        .who .av {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: var(--green-tint);
+            color: var(--green-deep);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Montserrat";
+            font-weight: 700;
+            font-size: .95rem
+        }
+        
+        .who .nm {
+            font-family: "Montserrat";
+            font-weight: 600
+        }
+        
+        .who .rl {
+            font-size: .88rem;
+            color: var(--gray)
+        }
+        
+        .testi-dots {
+            display: flex;
+            gap: 8px;
+            margin-top: 30px
+        }
+        
+        .testi-dots button {
+            width: 28px;
+            height: 4px;
+            border-radius: 4px;
+            background: var(--line-2);
+            transition: background .3s
+        }
+        
+        .testi-dots button.on {
+            background: var(--green)
+        }
+        /* pricing */
+        
+        .toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 46px;
+            font-family: "Montserrat";
+            font-weight: 600;
+            font-size: .92rem;
+            color: var(--gray)
+        }
+        
+        .switch {
+            width: 52px;
+            height: 28px;
+            border-radius: 28px;
+            background: var(--line-2);
+            position: relative;
+            transition: background .25s
+        }
+        
+        .switch.on {
+            background: var(--green)
+        }
+        
+        .switch::after {
+            content: "";
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, .2);
+            transition: transform .25s var(--ease)
+        }
+        
+        .switch.on::after {
+            transform: translateX(24px)
+        }
+        
+        .toggle .save {
+            font-size: .72rem;
+            color: var(--green-deep);
+            background: var(--green-tint);
+            border-radius: 20px;
+            padding: 3px 11px;
+            letter-spacing: .02em
+        }
+        
+        .plans {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            align-items: start
+        }
+        
+        .plan {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: var(--r);
+            padding: 32px;
+            transition: transform .25s var(--ease), box-shadow .25s
+        }
+        
+        .plan:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 24px 50px -34px rgba(35, 36, 34, .25)
+        }
+        
+        .plan.best {
+            border: 2px solid var(--green);
+            position: relative
+        }
+        
+        .plan.best::before {
+            content: "Most popular";
+            position: absolute;
+            top: -13px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--green);
+            color: #fff;
+            font-family: "Montserrat";
+            font-weight: 700;
+            font-size: .66rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 20px;
+            white-space: nowrap
+        }
+        
+        .plan .pn {
+            font-family: "Montserrat";
+            font-weight: 700;
+            font-size: 1.22rem
+        }
+        
+        .plan .pd {
+            color: var(--ink-2);
+            font-size: .9rem;
+            margin: 8px 0 22px;
+            min-height: 42px
+        }
+        
+        .plan .pp {
+            font-family: "Montserrat";
+            font-weight: 700;
+            font-size: 2.6rem;
+            line-height: 1;
+            color: var(--ink)
+        }
+        
+        .plan .pp .per {
+            font-family: "Source Sans 3";
+            font-size: .92rem;
+            font-weight: 400;
+            color: var(--gray)
+        }
+        
+        .plan ul {
+            list-style: none;
+            margin: 24px 0 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 13px
+        }
+        
+        .plan li {
+            display: flex;
+            gap: 11px;
+            font-size: .95rem;
+            color: var(--ink-2)
+        }
+        
+        .plan li svg {
+            width: 18px;
+            height: 18px;
+            flex: none;
+            stroke: var(--green);
+            stroke-width: 2.4;
+            fill: none;
+            margin-top: 3px
+        }
+        
+        .plan .btn {
+            width: 100%;
+            justify-content: center
+        }
+        /* faq */
+        
+        .faq {
+            max-width: 780px;
+            margin: 0 auto
+        }
+        
+        .faq-item {
+            border-bottom: 1px solid var(--line)
+        }
+        
+        .faq-q {
+            width: 100%;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 26px 0;
+            font-family: "Montserrat";
+            font-weight: 600;
+            font-size: 1.08rem;
+            color: var(--ink)
+        }
+        
+        .faq-q .pm {
+            width: 20px;
+            height: 20px;
+            flex: none;
+            position: relative
+        }
+        
+        .faq-q .pm::before,
+        .faq-q .pm::after {
+            content: "";
+            position: absolute;
+            background: var(--green-deep);
+            transition: transform .3s var(--ease)
+        }
+        
+        .faq-q .pm::before {
+            top: 9px;
+            left: 0;
+            width: 20px;
+            height: 2px
+        }
+        
+        .faq-q .pm::after {
+            top: 0;
+            left: 9px;
+            width: 2px;
+            height: 20px
+        }
+        
+        .faq-item.open .pm::after {
+            transform: scaleY(0)
+        }
+        
+        .faq-a {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height .4s var(--ease)
+        }
+        
+        .faq-a p {
+            color: var(--ink-2);
+            padding-bottom: 26px;
+            font-size: 1rem;
+            max-width: 64ch
+        }
+        /* contact */
+        
+        .cta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            background: var(--ink);
+            border-radius: 20px;
+            padding: 56px;
+            color: #fff
+        }
+        
+        .cta h2 {
+            color: #fff;
+            font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+            margin-bottom: 16px
+        }
+        
+        .cta .eyebrow {
+            color: var(--green-bright)
+        }
+        
+        .cta p {
+            color: #cfd2cb;
+            margin-bottom: 28px
+        }
+        
+        .cta ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px
+        }
+        
+        .cta ul li {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            font-size: 1rem
+        }
+        
+        .cta ul li svg {
+            width: 19px;
+            height: 19px;
+            stroke: var(--green-bright);
+            stroke-width: 2.4;
+            fill: none;
+            flex: none
+        }
+        
+        .form {
+            background: #fff;
+            border-radius: 14px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px
+        }
+        
+        .form .row2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px
+        }
+        
+        .form input,
+        .form select,
+        .form textarea {
+            width: 100%;
+            background: var(--paper-2);
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            padding: 13px 15px;
+            color: var(--ink);
+            font-family: inherit;
+            font-size: .96rem;
+            transition: border-color .2s, background .2s
+        }
+        
+        .form input:focus,
+        .form select:focus,
+        .form textarea:focus {
+            border-color: var(--green);
+            background: #fff;
+            outline: none
+        }
+        
+        .form input::placeholder,
+        .form textarea::placeholder {
+            color: var(--gray)
+        }
+        
+        .form .err {
+            border-color: #d9534f!important
+        }
+        
+        .form .msg {
+            font-size: .84rem;
+            min-height: 18px;
+            color: #d9534f;
+            font-weight: 600
+        }
+        
+        .form .btn {
+            justify-content: center;
+            margin-top: 4px
+        }
+        
+        .form-ok {
+            background: #fff;
+            border-radius: 14px;
+            padding: 42px 30px;
+            text-align: center
+        }
+        
+        .form-ok .ck {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: var(--green-tint);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px
+        }
+        
+        .form-ok .ck svg {
+            width: 28px;
+            height: 28px;
+            stroke: var(--green-deep);
+            stroke-width: 2.6;
+            fill: none
+        }
+        
+        .form-ok h3 {
+            font-size: 1.4rem;
+            margin-bottom: 8px
+        }
+        
+        .form-ok p {
+            color: var(--ink-2)
+        }
+        /* footer */
+        
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 62px 0 36px
+        }
+        
+        .foot {
+            display: grid;
+            grid-template-columns: 1.7fr repeat(4, 1fr);
+            gap: 38px;
+            margin-bottom: 48px
+        }
+        
+        .foot .about img {
+            height: 62px;
+            margin-bottom: 18px
+        }
+        
+        .foot .about p {
+            color: var(--ink-2);
+            font-size: .95rem;
+            max-width: 36ch;
+            margin-bottom: 14px
+        }
+        
+        .foot .about .dom {
+            font-family: "Montserrat";
+            font-weight: 600;
+            color: var(--gray);
+            font-size: .9rem
+        }
+        
+        .foot .col h4 {
+            font-family: "Montserrat";
+            font-weight: 600;
+            font-size: .74rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--gray);
+            margin-bottom: 18px
+        }
+        
+        .foot .col a {
+            display: block;
+            color: var(--ink-2);
+            font-size: .95rem;
+            margin-bottom: 12px;
+            transition: color .2s
+        }
+        
+        .foot .col a:hover {
+            color: var(--green-deep)
+        }
+        
+        .foot-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            padding-top: 28px;
+            border-top: 1px solid var(--line);
+            color: var(--gray);
+            font-size: .86rem
+        }
+        /* reveal */
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity .7s var(--ease), transform .7s var(--ease)
+        }
+        
+        .reveal.in {
+            opacity: 1;
+            transform: none
+        }
+        /* responsive */
+        
+        @media(max-width:960px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 46px;
+                padding: 54px 0
+            }
+            .hero .lead {
+                max-width: none
+            }
+            .feat {
+                grid-template-columns: 1fr 1fr
+            }
+            .proc {
+                grid-template-columns: 1fr;
+                gap: 30px
+            }
+            .roi,
+            .cta {
+                grid-template-columns: 1fr;
+                padding: 34px
+            }
+            .plans {
+                grid-template-columns: 1fr;
+                max-width: 440px;
+                margin: 0 auto
+            }
+            .foot {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+        
+        @media(max-width:680px) {
+            body {
+                font-size: 16px
+            }
+            .nav-links,
+            .nav-right .btn-out {
+                display: none
+            }
+            .hamburger {
+                display: flex
+            }
+            .mobile-menu.show {
+                display: flex
+            }
+            .feat {
+                grid-template-columns: 1fr
+            }
+            .foot {
+                grid-template-columns: 1fr
+            }
+            .section {
+                padding: 72px 0
+            }
+            .hero-stats {
+                gap: 28px
+            }
+            .testi,
+            .roi,
+            .cta {
+                padding: 28px
+            }
+            .figure-foot {
+                grid-template-columns: 1fr
+            }
+            .figure-foot .cell {
+                border-right: none;
+                border-bottom: 1px solid var(--line)
+            }
+        }
+        
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                animation: none!important;
+                transition: none!important;
+                scroll-behavior: auto!important
+            }
+            .reveal {
+                opacity: 1;
+                transform: none
+            }
+        }
+        /* ===== legal / policy pages ===== */
+        
+        .legal-hero {
+            padding: 64px 0 30px;
+            border-bottom: 1px solid var(--line)
+        }
+        
+        .legal-hero .eyebrow {
+            color: var(--green-deep)
+        }
+        
+        .legal-hero h1 {
+            font-size: clamp(2rem, 4vw, 2.9rem);
+            margin: 14px 0 12px
+        }
+        
+        .legal-hero .updated {
+            color: var(--gray);
+            font-family: "Montserrat";
+            font-weight: 600;
+            font-size: .84rem
+        }
+        
+        .legal-body {
+            padding: 54px 0 96px
+        }
+        
+        .legal-col {
+            max-width: 760px
+        }
+        
+        .legal-col h2 {
+            font-family: "Montserrat";
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--ink);
+            margin: 40px 0 14px
+        }
+        
+        .legal-col h3 {
+            font-family: "Montserrat";
+            font-weight: 600;
+            font-size: 1.08rem;
+            color: var(--ink);
+            margin: 28px 0 10px
+        }
+        
+        .legal-col p {
+            color: var(--ink-2);
+            margin-bottom: 16px;
+            font-size: 1.02rem
+        }
+        
+        .legal-col ul {
+            list-style: none;
+            margin: 0 0 18px;
+            padding: 0
+        }
+        
+        .legal-col ul li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 10px;
+            color: var(--ink-2)
+        }
+        
+        .legal-col ul li::before {
+            content: "";
+            position: absolute;
+            left: 2px;
+            top: 11px;
+            width: 7px;
+            height: 7px;
+            border-radius: 2px;
+            background: var(--green)
+        }
+        
+        .legal-col a {
+            color: var(--green-deep);
+            font-weight: 600;
+            border-bottom: 1px solid var(--line-2);
+            transition: border-color .2s
+        }
+        
+        .legal-col a:hover {
+            border-color: var(--green-deep)
+        }
+        
+        .legal-col .lead-note {
+            background: var(--paper-2);
+            border: 1px solid var(--line);
+            border-left: 3px solid var(--green);
+            border-radius: 10px;
+            padding: 20px 22px;
+            margin-bottom: 30px
+        }
+        
+        .legal-col .lead-note p:last-child {
+            margin-bottom: 0
+        }
+        
+        .legal-col .addr {
+            font-style: normal;
+            color: var(--ink-2);
+            line-height: 1.7
+        }
+        
+        .legal-toc {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 22px
+        }
+        
+        .legal-toc a {
+            font-family: "Montserrat";
+            font-weight: 600;
+            font-size: .82rem;
+            color: var(--ink-2);
+            border: 1px solid var(--line-2);
+            border-radius: 20px;
+            padding: 6px 14px;
+            transition: border-color .2s, color .2s
+        }
+        
+        .legal-toc a:hover {
+            border-color: var(--green);
+            color: var(--green-deep)
+        }
+        /* footer legal column already uses .col styles */
+        /* ===== single-file view routing ===== */
+        
+        .view {
+            display: none
+        }
+        
+        .view.active {
+            display: block
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav id="nav">
+        <div class="wrap nav-in">
+            <a class="brand" href="#top" aria-label="Client Growth Portal home"><img src="logo.png" alt="Client Growth Portal" /></a>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#process">How we work</a>
+                <a href="#roi">ROI</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#faq">FAQ</a>
+            </div>
+            <div class="nav-right">
+                <a href="#features" class="btn btn-out">See features</a>
+                <a href="#contact" class="btn btn-green">Book a demo</a>
+                <button class="hamburger" id="burger" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+      </button>
+            </div>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#features">Features</a>
+            <a href="#process">How we work</a>
+            <a href="#roi">ROI</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact" class="btn btn-green">Book a demo</a>
+        </div>
+    </nav>
+
+    <main id="top" class="view active" data-view="home">
+        <!-- HERO -->
+        <section class="wrap hero">
+            <div>
+                <span class="eyebrow">GoHighLevel, done for you</span>
+                <h1>Turn every call and click into a <span class="accent">tracked</span>, paying client.</h1>
+                <p class="lead">We set up and run call tracking, conversion tracking, and the full GoHighLevel growth stack — so you always know what's working and where your next client came from.</p>
+                <div class="hero-cta">
+                    <a href="#contact" class="btn btn-green">Book a free demo
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    <a href="#roi" class="btn btn-out">Calculate my ROI</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="s">
+                        <div class="n num" data-count="100" data-suffix="%">0<span class="u">%</span></div>
+                        <div class="l">Call &amp; conversion attribution</div>
+                    </div>
+                    <div class="s">
+                        <div class="n num" data-count="60" data-prefix="&lt;" data-suffix="s">0</div>
+                        <div class="l">Lead follow-up speed</div>
+                    </div>
+                    <div class="s">
+                        <div class="n num" data-count="1">0</div>
+                        <div class="l">Dashboard for it all</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Signature: attribution map drawn from the logo's node network -->
+            <div class="figure reveal">
+                <div class="figure-head">
+                    <span class="ttl">Where your clients come from</span>
+                    <span class="live"><span class="d"></span>Live</span>
+                </div>
+                <div class="figure-svg">
+                    <svg viewBox="0 0 520 330" width="100%" role="img" aria-label="Diagram of lead sources connected to a single tracked hub">
+          <!-- spokes -->
+          <g id="spokes" stroke-linecap="round">
+            <line class="map-spoke" x1="260" y1="160" x2="120" y2="78"/>
+            <line class="map-spoke" x1="260" y1="160" x2="400" y2="78"/>
+            <line class="map-spoke" x1="260" y1="160" x2="60" y2="165"/>
+            <line class="map-spoke" x1="260" y1="160" x2="460" y2="165"/>
+            <line class="map-spoke" x1="260" y1="160" x2="120" y2="252"/>
+            <line class="map-spoke" x1="260" y1="160" x2="400" y2="252"/>
+          </g>
+          <!-- source nodes -->
+          <g class="map-node"><circle cx="120" cy="78" r="9"/><text x="120" y="60" text-anchor="middle">Calls</text></g>
+          <g class="map-node"><circle cx="400" cy="78" r="9"/><text x="400" y="60" text-anchor="middle">Google Ads</text></g>
+          <g class="map-node"><circle cx="60" cy="165" r="9"/><text x="60" y="190" text-anchor="middle">Meta Ads</text></g>
+          <g class="map-node"><circle cx="460" cy="165" r="9"/><text x="460" y="190" text-anchor="middle">Website</text></g>
+          <g class="map-node"><circle cx="120" cy="252" r="9"/><text x="120" y="278" text-anchor="middle">Forms</text></g>
+          <g class="map-node"><circle cx="400" cy="252" r="9"/><text x="400" y="278" text-anchor="middle">SMS</text></g>
+          <!-- hub with mini bar chart, echoing the logo center -->
+          <g class="map-node hub">
+            <circle cx="260" cy="160" r="30"/>
+            <g stroke="#fff" stroke-width="3" stroke-linecap="round">
+              <line x1="250" y1="170" x2="250" y2="162"/>
+              <line x1="260" y1="170" x2="260" y2="154"/>
+              <line x1="270" y1="170" x2="270" y2="148"/>
+            </g>
+            <text x="260" y="212" text-anchor="middle" font-size="11" fill="#6F9220" style="font-weight:700">Tracked</text>
+          </g>
+        </svg>
+                </div>
+                <div class="figure-foot">
+                    <div class="cell">
+                        <div class="k">Calls today</div>
+                        <div class="v"><span class="num" id="fCalls">0</span></div>
+                    </div>
+                    <div class="cell">
+                        <div class="k">Conversions</div>
+                        <div class="v"><span class="num" id="fConv">0</span> <small>+18%</small></div>
+                    </div>
+                    <div class="cell">
+                        <div class="k">Cost / client</div>
+                        <div class="v">$<span class="num" id="fCpc">0</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRUSTED -->
+        <div class="wrap">
+            <div class="trusted" style="border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+                <div class="lab">Built on the platform agencies trust — fully managed by us</div>
+                <div class="trusted-row">
+                    <span>GoHighLevel</span><span>Twilio Voice</span><span>Google Ads</span><span>Meta Ads</span><span>Mailgun</span><span>Stripe</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- FEATURES -->
+        <section class="section" id="features">
+            <div class="wrap">
+                <div class="s-head reveal">
+                    <span class="eyebrow">What we set up &amp; run</span>
+                    <h2>The full growth stack, tracked end to end.</h2>
+                    <p>Every feature below is configured for your business, connected to your numbers and ad accounts, and watched by our team. You get the results; we handle the wiring.</p>
+                </div>
+                <div class="feat reveal">
+                    <div class="cell">
+                        <div class="gl"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></div>
+                        <h3>Call tracking</h3>
+                        <p>Dynamic tracking numbers, full recordings, and source attribution — so you know exactly which campaign, page, or keyword made the phone ring.</p>
+                    </div>
+                    <div class="cell">
+                        <div class="gl"><svg viewBox="0 0 24 24"><path d="M4 17l5-5 4 4 7-7"/><path d="M16 9h5v5"/></svg></div>
+                        <h3>Conversion tracking</h3>
+                        <p>Server-side and pixel tracking across funnels, forms, and bookings. Every conversion ties back to a real source — no more guessing your spend.</p>
+                    </div>
+                    <div class="cell">
+                        <div class="gl"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="4" height="7" rx="1"/></svg></div>
+                        <h3>Lead pipelines (CRM)</h3>
+                        <p>Visual pipelines that move every lead from new to won. Nothing slips through — each stage triggers the right follow-up automatically.</p>
+                    </div>
+                    <div class="cell">
+                        <div class="gl"><svg viewBox="0 0 24 24"><path d="M13 3L4 14h6l-1 7 9-11h-6l1-7z"/></svg></div>
+                        <h3>Marketing automation</h3>
+                        <p>Workflows that follow up by SMS, email, and ringless voicemail within seconds of a lead arriving — when they're most likely to answer.</p>
+                    </div>
+                    <div class="cell">
+                        <div class="gl"><svg viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8L3 5z"/></svg></div>
+                        <h3>Funnels &amp; landing pages</h3>
+                        <p>High-converting pages built and wired straight into your tracking, so traffic, calls, and form fills all land in one measured flow.</p>
+                    </div>
+                    <div class="cell">
+                        <div class="gl"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9L6.7 19.5l1.1-6L3.4 9.3l6-.8L12 3z"/></svg></div>
+                        <h3>Reputation &amp; reviews</h3>
+                        <p>Automated review requests sent at the right moment, building a steady stream of 5-star proof that wins the next customer for you.</p>
+                    </div>
+                    <div class="cell">
+                        <div class="gl"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4V5z"/><path d="M8 9h8M8 12h5"/></svg></div>
+                        <h3>Unified inbox</h3>
+                        <p>SMS, email, Facebook, Instagram, and calls in one conversation view — your team replies from a single screen and never misses a lead.</p>
+                    </div>
+                    <div class="cell">
+                        <div class="gl"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 15l3-3 2 2 5-5"/></svg></div>
+                        <h3>Reporting dashboards</h3>
+                        <p>One screen showing spend, calls, conversions, and ROI by source — the numbers your business actually runs on, finally in one place.</p>
+                    </div>
+                    <div class="cell note">
+                        <div class="gl"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></div>
+                        <h3>…and the parts no one mentions.</h3>
+                        <p>Deliverability, number warming, A2P registration, integrations, weekly optimization — the unglamorous work that makes everything else perform.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROCESS -->
+        <section class="section alt" id="process">
+            <div class="wrap">
+                <div class="s-head reveal">
+                    <span class="eyebrow">How we work</span>
+                    <h2>From scattered data to a system that closes — in three steps.</h2>
+                    <p>A real, repeatable sequence, not a black box. Here's exactly what happens after you book a demo.</p>
+                </div>
+                <div class="proc">
+                    <div class="step reveal">
+                        <div class="n">01</div>
+                        <h3>Connect &amp; audit</h3>
+                        <p>We plug into your phone numbers, ad platforms, website, and existing tools, then map every place a lead can come from — and every place they currently leak out.</p>
+                    </div>
+                    <div class="step reveal">
+                        <div class="n">02</div>
+                        <h3>Build &amp; track</h3>
+                        <p>We set up call tracking, conversion events, pipelines, and automated follow-up inside GoHighLevel, and verify every event fires before you rely on it.</p>
+                    </div>
+                    <div class="step reveal">
+                        <div class="n">03</div>
+                        <h3>Optimize &amp; scale</h3>
+                        <p>We read the data with you each week, cut the sources that don't convert, and double down on the ones bringing clients — so your cost per client keeps dropping.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ROI -->
+        <section class="section" id="roi">
+            <div class="wrap">
+                <div class="s-head center reveal">
+                    <span class="eyebrow">See the upside</span>
+                    <h2>What better tracking and follow-up could be worth.</h2>
+                    <p style="margin:0 auto">Move the sliders to match your numbers. We'll estimate the revenue typically left on the table when leads aren't tracked, attributed, and followed up fast.</p>
+                </div>
+                <div class="roi reveal">
+                    <div>
+                        <div class="field">
+                            <div class="top"><label for="leads">Monthly leads &amp; calls</label><span class="val num" id="leadsV">300</span></div>
+                            <input type="range" id="leads" min="50" max="2000" step="10" value="300" />
+                        </div>
+                        <div class="field">
+                            <div class="top"><label for="close">Current close rate</label><span class="val num" id="closeV">12%</span></div>
+                            <input type="range" id="close" min="3" max="40" step="1" value="12" />
+                        </div>
+                        <div class="field">
+                            <div class="top"><label for="value">Average client value</label><span class="val num" id="valueV">$1,500</span></div>
+                            <input type="range" id="value" min="200" max="10000" step="100" value="1500" />
+                        </div>
+                        <p class="disc">Estimate only. Assumes recovering missed leads with sub-minute follow-up and a typical lift in close rate once every source is tracked. Real results vary by market, offer, and ad quality.</p>
+                    </div>
+                    <div class="out">
+                        <div class="rl">Estimated added revenue / month</div>
+                        <div class="big num" id="addRev">$0</div>
+                        <div class="sub" id="addClients">+0 extra clients per month</div>
+                        <div class="row"><span class="k">Revenue today</span><span class="v num" id="curRev">$0</span></div>
+                        <div class="row"><span class="k">Projected with tracking</span><span class="v num" id="projRev">$0</span></div>
+                        <div class="row"><span class="k">Added per year</span><span class="v num" id="yrRev" style="color:var(--green-deep)">$0</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section class="section alt">
+            <div class="wrap">
+                <div class="s-head reveal">
+                    <span class="eyebrow">Why clients stay</span>
+                    <h2>The first time they could see where every client came from.</h2>
+                </div>
+                <div class="testi reveal">
+                    <div class="quote-mark">“</div>
+                    <div id="testiTrack">
+                        <div class="testi-item on">
+                            <p class="q">We were spending on three platforms and guessing. Within a month they had every call and form tied to a source — we cut a third of our budget and got more clients.</p>
+                            <div class="who">
+                                <div class="av">MR</div>
+                                <div>
+                                    <div class="nm">Marcus Reyes</div>
+                                    <div class="rl">Owner, Apex Roofing</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testi-item">
+                            <p class="q">The automated follow-up alone paid for everything. Leads that used to sit for a day now get a text in seconds, and our booked-call rate basically doubled.</p>
+                            <div class="who">
+                                <div class="av">SL</div>
+                                <div>
+                                    <div class="nm">Sofia Lang</div>
+                                    <div class="rl">Director, BrightSmile Dental Group</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testi-item">
+                            <p class="q">I finally have one dashboard I actually trust. I open it every morning, see calls, conversions, and ROI by source, and know exactly where to push.</p>
+                            <div class="who">
+                                <div class="av">DK</div>
+                                <div>
+                                    <div class="nm">Dani Kova</div>
+                                    <div class="rl">Founder, Northline Fitness</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testi-dots" id="testiDots"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRICING -->
+        <section class="section" id="pricing">
+            <div class="wrap">
+                <div class="s-head center reveal">
+                    <span class="eyebrow">Plans</span>
+                    <h2>Done-for-you pricing, no hidden platform fees.</h2>
+                </div>
+                <div class="toggle reveal">
+                    <span id="mLab" style="color:var(--ink)">Monthly</span>
+                    <div class="switch" id="billSwitch" role="switch" aria-checked="false" tabindex="0" aria-label="Toggle annual billing"></div>
+                    <span id="aLab">Annual</span>
+                    <span class="save">2 months free</span>
+                </div>
+                <div class="plans">
+                    <div class="plan reveal">
+                        <div class="pn">Starter</div>
+                        <div class="pd">For solo operators getting their first source tracking live.</div>
+                        <div class="pp"><span data-m="297" data-a="247">$297</span><span class="per">/mo</span></div>
+                        <ul>
+                            <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Call tracking + 1 tracking number</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Conversion tracking setup</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>1 pipeline + core automations</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Monthly reporting dashboard</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-out">Get started</a>
+                    </div>
+                    <div class="plan best reveal">
+                        <div class="pn">Growth</div>
+                        <div class="pd">For businesses ready to scale spend with full attribution.</div>
+                        <div class="pp"><span data-m="597" data-a="497">$597</span><span class="per">/mo</span></div>
+                        <ul>
+                            <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything in Starter</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Up to 5 tracking numbers</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Funnels, reviews &amp; unified inbox</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Weekly optimization calls</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-green">Book a demo</a>
+                    </div>
+                    <div class="plan reveal">
+                        <div class="pn">Scale</div>
+                        <div class="pd">For agencies &amp; multi-location brands running many sources.</div>
+                        <div class="pp"><span data-m="1197" data-a="997">$1,197</span><span class="per">/mo</span></div>
+                        <ul>
+                            <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything in Growth</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Unlimited numbers &amp; pipelines</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Multi-location dashboards</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Dedicated growth manager</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-out">Talk to us</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="section alt" id="faq">
+            <div class="wrap">
+                <div class="s-head center reveal">
+                    <span class="eyebrow">Questions</span>
+                    <h2>The things people ask before booking.</h2>
+                </div>
+                <div class="faq reveal">
+                    <div class="faq-item">
+                        <button class="faq-q">Do I need my own GoHighLevel account?<span class="pm"></span></button>
+                        <div class="faq-a">
+                            <p>No. We can run everything inside our managed environment, or build directly in your own GoHighLevel account if you have one — whichever you prefer. Either way, you own your data and contacts.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-q">How fast can call and conversion tracking go live?<span class="pm"></span></button>
+                        <div class="faq-a">
+                            <p>Most setups are tracking real calls and conversions within the first week. Number provisioning and ad-platform connections happen on day one; verification and automations follow right after.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-q">Will this work with my existing ads and website?<span class="pm"></span></button>
+                        <div class="faq-a">
+                            <p>Yes. We connect to Google Ads, Meta, your website, and most form and booking tools without rebuilding what already works. We only add the tracking layer that ties it all together.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-q">What do you handle versus what I handle?<span class="pm"></span></button>
+                        <div class="faq-a">
+                            <p>We handle the full technical build, tracking, automations, deliverability, and weekly optimization. You handle the conversations with clients you couldn't see before — and decide where to invest as the data gets clearer.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-q">Is there a long contract?<span class="pm"></span></button>
+                        <div class="faq-a">
+                            <p>Plans are month to month. Annual billing is optional and simply saves you two months. We'd rather keep your business by showing results than by locking you in.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="section" id="contact">
+            <div class="wrap">
+                <div class="cta reveal">
+                    <div>
+                        <span class="eyebrow">Book a demo</span>
+                        <h2>See your own growth board, live.</h2>
+                        <p>Tell us about your business and we'll walk you through exactly what your call tracking, conversions, and pipeline would look like — using your real sources.</p>
+                        <ul>
+                            <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>30-minute walkthrough, no pressure</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>A clear setup plan you can keep</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>An honest take on whether it's a fit</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <form class="form" id="leadForm" novalidate>
+                            <div class="row2">
+                                <input type="text" id="f-name" placeholder="Your name" autocomplete="name" />
+                                <input type="text" id="f-company" placeholder="Company" autocomplete="organization" />
+                            </div>
+                            <div class="row2">
+                                <input type="email" id="f-email" placeholder="Work email" autocomplete="email" />
+                                <input type="tel" id="f-phone" placeholder="Phone" autocomplete="tel" />
+                            </div>
+                            <select id="f-goal">
+              <option value="">What's your main goal?</option>
+              <option>Track where my calls &amp; leads come from</option>
+              <option>Follow up with leads faster</option>
+              <option>One dashboard for spend &amp; ROI</option>
+              <option>Build funnels &amp; automations</option>
+              <option>All of the above</option>
+            </select>
+                            <textarea id="f-notes" rows="3" placeholder="Anything we should know? (optional)"></textarea>
+                            <button type="submit" class="btn btn-green">Book my free demo
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                            <div class="msg" id="formMsg"></div>
+                        </form>
+                        <div class="form-ok" id="formOk" style="display:none">
+                            <div class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                            <h3>You're on the list.</h3>
+                            <p>Thanks — we'll reach out within one business day to schedule your walkthrough.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <main class="view" data-view="privacy-policy">
+        <section class="legal-hero">
+            <div class="wrap">
+                <span class="eyebrow">Legal</span>
+                <h1>Privacy Policy</h1>
+                <p class="updated">Last updated: June 27, 2026</p>
+            </div>
+        </section>
+
+        <section class="legal-body">
+            <div class="wrap">
+                <div class="legal-col">
+                    <div class="lead-note">
+                        <p>This privacy policy has been compiled to better serve those who are concerned with how their Personally Identifiable Information (PII) is being used online. PII, as described in US privacy law and information security, is information
+                            that can be used on its own or with other information to identify, contact, or locate a single person, or to identify an individual in context.</p>
+                        <p>Please read our privacy policy carefully to get a clear understanding of how we collect, use, protect, or otherwise handle your Personally Identifiable Information in accordance with our website, <a href="https://clientgrowthportal.com">clientgrowthportal.com</a>.</p>
+                    </div>
+
+                    <h2>What personal information do we collect?</h2>
+                    <p>When ordering or registering on our site, as appropriate, you may be asked to enter your name, email address, the services you require, or other details to help you with your experience.</p>
+
+                    <h2>When do we collect information?</h2>
+                    <p>We collect information from you when you register on our site, subscribe to a newsletter, fill out a form, or enter information on our site.</p>
+
+                    <h2>How do we use your information?</h2>
+                    <p>We may use the information we collect from you when you register, make a purchase, sign up for our newsletter, respond to a survey or marketing communication, browse the website, or use certain other site features in the following
+                        ways:
+                    </p>
+                    <ul>
+                        <li>To personalize your experience and to deliver the type of content and service offerings in which you are most interested.</li>
+                        <li>To improve our website in order to better serve you.</li>
+                        <li>To allow us to better service you in responding to your customer service requests.</li>
+                        <li>To send periodic emails regarding your order or other products and services.</li>
+                        <li>To follow up with you after correspondence (live chat, email, or phone inquiries).</li>
+                    </ul>
+
+                    <h2>How do we protect your information?</h2>
+                    <p>Our website is scanned on a regular basis for security holes and known vulnerabilities in order to make your visit to our site as safe as possible. We use regular malware scanning.</p>
+                    <p>Your personal information is contained behind secured networks and is only accessible by a limited number of persons who have special access rights to such systems and are required to keep the information confidential. In addition,
+                        all sensitive information you supply is encrypted via Secure Socket Layer (SSL) technology.</p>
+                    <p>We implement a variety of security measures when a user enters, submits, or accesses their information to maintain the safety of your personal information. All transactions are processed through a gateway provider and are not stored
+                        or processed on our servers.</p>
+
+                    <h2>Do we use cookies?</h2>
+                    <p>We use Google Analytics on our site, which tracks information such as the geographic region of visiting IP addresses, the type of device, the length of stay on the site, the pages visited, and other relevant information that helps
+                        us continue to improve the site's performance. Google Analytics may use cookies to track this information.</p>
+                    <p>You can choose to have your computer warn you each time a cookie is being sent, or you can choose to turn off all cookies through your browser settings. Since each browser is a little different, look at your browser's Help menu to
+                        learn the correct way to modify your cookies. If you turn cookies off, some features that make your site experience more efficient may not function properly. However, you will still be able to place orders.</p>
+
+                    <h2>Third-party disclosure</h2>
+                    <p>We do not sell, trade, or otherwise transfer your Personally Identifiable Information to outside parties.</p>
+
+                    <h3>Third-party links</h3>
+                    <p>We do not include or offer third-party products or services on our website.</p>
+
+                    <h3>Google</h3>
+                    <p>Google's advertising requirements can be summed up by Google's Advertising Principles, which are put in place to provide a positive experience for users. You can review them at <a href="https://support.google.com/adwordspolicy/answer/1316548?hl=en">Google's advertising policy</a>.
+                        We have not enabled Google AdSense on our site, but we may do so in the future.</p>
+
+                    <h2>California Online Privacy Protection Act (CalOPPA)</h2>
+                    <p>CalOPPA is the first state law in the nation to require commercial websites and online services to post a privacy policy. The law's reach stretches well beyond California to require any person or company in the United States (and conceivably
+                        the world) that operates websites collecting Personally Identifiable Information from California consumers to post a conspicuous privacy policy on its website stating exactly the information being collected and those individuals
+                        or companies with whom it is being shared.</p>
+                    <p>According to CalOPPA, we agree to the following:</p>
+                    <ul>
+                        <li>Users can visit our site anonymously.</li>
+                        <li>A link to this privacy policy is included on our home page and is easily found on the page.</li>
+                        <li>Our Privacy Policy link includes the word "Privacy" and can easily be found on the page specified above.</li>
+                    </ul>
+                    <p>You will be notified of any privacy policy changes on this Privacy Policy page. You can change your personal information by emailing us at <a href="mailto:hello@clientgrowthportal.com">hello@clientgrowthportal.com</a>.</p>
+
+                    <h2>How does our site handle Do Not Track signals?</h2>
+                    <p>We honor Do Not Track signals and do not track, plant cookies, or use advertising when a Do Not Track (DNT) browser mechanism is in place.</p>
+
+                    <h3>Does our site allow third-party behavioral tracking?</h3>
+                    <p>It is also important to note that we do not allow third-party behavioral tracking.</p>
+
+                    <h2>COPPA (Children Online Privacy Protection Act)</h2>
+                    <p>When it comes to the collection of personal information from children under the age of 13, the Children's Online Privacy Protection Act (COPPA) puts parents in control. The Federal Trade Commission, the United States' consumer protection
+                        agency, enforces the COPPA Rule, which spells out what operators of websites and online services must do to protect children's privacy and safety online. We do not specifically market to children under the age of 13.</p>
+
+                    <h2>Fair Information Practices</h2>
+                    <p>The Fair Information Practices Principles form the backbone of privacy law in the United States, and the concepts they include have played a significant role in the development of data protection laws around the globe. Understanding
+                        these principles and how they should be implemented is critical to comply with the various privacy laws that protect personal information.</p>
+                    <p>In order to be in line with Fair Information Practices, we will take the following responsive action should a data breach occur — we will notify you via email within 7 business days.</p>
+                    <p>We also agree to the Individual Redress Principle, which requires that individuals have the right to legally pursue enforceable rights against data collectors and processors who fail to adhere to the law. This principle requires not
+                        only that individuals have enforceable rights against data users, but also that individuals have recourse to courts or government agencies to investigate and/or prosecute non-compliance by data processors.</p>
+
+                    <h2>CAN-SPAM Act</h2>
+                    <p>The CAN-SPAM Act is a law that sets the rules for commercial email, establishes requirements for commercial messages, gives recipients the right to have emails stopped from being sent to them, and spells out tough penalties for violations.</p>
+                    <p>We collect your email address in order to:</p>
+                    <ul>
+                        <li>Send information, respond to inquiries, and/or other requests or questions.</li>
+                        <li>Market to our mailing list or continue to send emails to our clients after the original transaction has occurred.</li>
+                    </ul>
+                    <p>To be in accordance with CAN-SPAM, we agree to the following:</p>
+                    <ul>
+                        <li>Not use false or misleading subjects or email addresses.</li>
+                        <li>Identify the message as an advertisement in some reasonable way.</li>
+                        <li>Include the physical address of our business or site headquarters.</li>
+                        <li>Monitor third-party email marketing services for compliance, if one is used.</li>
+                        <li>Honor opt-out/unsubscribe requests quickly.</li>
+                        <li>Allow users to unsubscribe by using the link at the bottom of each email.</li>
+                    </ul>
+                    <p>If at any time you would like to unsubscribe from receiving future emails, you can email us at <a href="mailto:hello@clientgrowthportal.com">hello@clientgrowthportal.com</a> and we will promptly remove you from all correspondence.</p>
+
+                    <h2>Contacting us</h2>
+                    <p>If there are any questions regarding this privacy policy, you may contact us using the information below.</p>
+                    <address class="addr">
+          <strong>Client Growth Portal</strong><br />
+          Website: <a href="https://clientgrowthportal.com">clientgrowthportal.com</a><br />
+          Email: <a href="mailto:hello@clientgrowthportal.com">hello@clientgrowthportal.com</a><br />
+          Mailing address:<br />
+          401 E 1st Street #1868 - 0091<br />
+          Sanford, FL 32772, USA
+        </address>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <main class="view" data-view="refund-policy">
+        <section class="legal-hero">
+            <div class="wrap">
+                <span class="eyebrow">Legal</span>
+                <h1>Refund &amp; Delivery Policy</h1>
+                <p class="updated">Last updated: June 27, 2026</p>
+            </div>
+        </section>
+
+        <section class="legal-body">
+            <div class="wrap">
+                <div class="legal-col">
+                    <div class="lead-note">
+                        <p>Thank you for purchasing digital services from Client Growth Portal. While we strive to make all clients 100% satisfied with our services, in a small number of cases this is not possible. In the event of this, please review our
+                            Refund Policy below.</p>
+                    </div>
+
+                    <h2>Refund Policy</h2>
+                    <p>As our services are digital, in general we do not provide refunds, as the product cannot be physically returned. However, all services can be canceled if we are notified in writing 30 days in advance. Upon receipt of notification,
+                        we will not bill you for any additional services after the 30-day period has elapsed.</p>
+                    <p>For any additional questions pertaining to refunds for our digital services, please <a href="#contact">contact us</a>.</p>
+
+                    <h2>Delivery Policy</h2>
+                    <p>Since all of the products we provide are digital services — and not physical products per se — there is no tangible delivery. However, the time scale with regard to the length of time it takes to complete the agreed-upon digital services
+                        varies depending upon the specific service.</p>
+
+                    <h2>Questions</h2>
+                    <p>If you have any questions about this Refund &amp; Delivery Policy, reach us at <a href="mailto:hello@clientgrowthportal.com">hello@clientgrowthportal.com</a> or through our <a href="#contact">contact form</a>.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <div class="foot">
+                <div class="about">
+                    <img src="logo.png" alt="Client Growth Portal" />
+                    <p>Done-for-you call tracking, conversion tracking, and GoHighLevel growth systems for businesses that want to know where every client comes from.</p>
+                    <div class="dom">clientgrowthportal.com</div>
+                </div>
+                <div class="col">
+                    <h4>Product</h4>
+                    <a href="#features">Call tracking</a>
+                    <a href="#features">Conversion tracking</a>
+                    <a href="#features">Pipelines &amp; CRM</a>
+                    <a href="#features">Automation</a>
+                    <a href="#features">Dashboards</a>
+                </div>
+                <div class="col">
+                    <h4>Company</h4>
+                    <a href="#process">How we work</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#faq">FAQ</a>
+                    <a href="#contact">Book a demo</a>
+                </div>
+                <div class="col">
+                    <h4>Get in touch</h4>
+                    <a href="mailto:hello@clientgrowthportal.com">hello@clientgrowthportal.com</a>
+                    <a href="#contact">Request a callback</a>
+                    <a href="#contact">Partner with us</a>
+                </div>
+                <div class="col">
+                    <h4>Legal</h4>
+                    <a href="#privacy-policy">Privacy Policy</a>
+                    <a href="#refund-policy">Refund &amp; Delivery Policy</a>
+                </div>
+            </div>
+            <div class="foot-bottom">
+                <span>© <span id="yr"></span> Client Growth Portal. All rights reserved.</span>
+                <span style="display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+        <a href="#privacy-policy" style="color:var(--gray)">Privacy</a>
+        <a href="#refund-policy" style="color:var(--gray)">Refund &amp; Delivery</a>
+        <span>Tracking · Automation · Growth</span>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Shared behavior for every page: sticky-nav border, mobile menu, footer year.
+        (function() {
+            var nav = document.getElementById('nav');
+            if (nav) {
+                window.addEventListener('scroll', function() {
+                    nav.classList.toggle('scrolled', window.scrollY > 8);
+                });
+            }
+            var burger = document.getElementById('burger');
+            var mm = document.getElementById('mobileMenu');
+            if (burger && mm) {
+                burger.addEventListener('click', function() {
+                    var s = mm.classList.toggle('show');
+                    burger.setAttribute('aria-expanded', s);
+                });
+                mm.querySelectorAll('a').forEach(function(a) {
+                    a.addEventListener('click', function() {
+                        mm.classList.remove('show');
+                        burger.setAttribute('aria-expanded', 'false');
+                    });
+                });
+            }
+            var yr = document.getElementById('yr');
+            if (yr) yr.textContent = new Date().getFullYear();
+        })();
+
+
+        (function() {
+
+            (function() {
+                var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+                /* reveal */
+                var io = new IntersectionObserver(function(es) {
+                    es.forEach(function(e) {
+                        if (e.isIntersecting) {
+                            e.target.classList.add('in');
+                            io.unobserve(e.target);
+                        }
+                    });
+                }, {
+                    threshold: 0.12
+                });
+                document.querySelectorAll('.reveal').forEach(function(el) {
+                    io.observe(el);
+                });
+
+                /* hero stat counters (run once) */
+                function render(el, val) {
+                    var suffix = el.getAttribute('data-suffix') || '',
+                        prefix = el.getAttribute('data-prefix') || '';
+                    if (suffix === '%') {
+                        el.innerHTML = prefix + val + '<span class="u">%</span>';
+                    } else {
+                        el.textContent = prefix + val + suffix;
+                    }
+                }
+
+                function count(el) {
+                    var target = parseFloat(el.getAttribute('data-count'));
+                    if (reduce) {
+                        render(el, target);
+                        return;
+                    }
+                    var t0 = performance.now(),
+                        dur = 1300;
+                    (function tick(now) {
+                        var p = Math.min((now - t0) / dur, 1),
+                            v = Math.round(target * (1 - Math.pow(1 - p, 3)));
+                        render(el, v);
+                        if (p < 1) requestAnimationFrame(tick);
+                    })(performance.now());
+                }
+                var sio = new IntersectionObserver(function(es) {
+                    es.forEach(function(e) {
+                        if (e.isIntersecting) {
+                            count(e.target);
+                            sio.unobserve(e.target);
+                        }
+                    });
+                }, {
+                    threshold: 0.6
+                });
+                document.querySelectorAll('.hero-stats .n').forEach(function(el) {
+                    sio.observe(el);
+                });
+
+                /* figure: light the spokes, count the readout (once) */
+                function countTo(id, target, dur) {
+                    var el = document.getElementById(id);
+                    if (reduce) {
+                        el.textContent = target.toLocaleString();
+                        return;
+                    }
+                    var t0 = performance.now();
+                    (function tick(now) {
+                        var p = Math.min((now - t0) / dur, 1),
+                            v = Math.round(target * (1 - Math.pow(1 - p, 3)));
+                        el.textContent = v.toLocaleString();
+                        if (p < 1) requestAnimationFrame(tick);
+                    })(performance.now());
+                }
+                var fig = document.querySelector('.figure');
+                var figIO = new IntersectionObserver(function(es) {
+                    es.forEach(function(e) {
+                        if (e.isIntersecting) {
+                            var spokes = document.querySelectorAll('#spokes line');
+                            spokes.forEach(function(l, i) {
+                                setTimeout(function() {
+                                    l.classList.add('live');
+                                }, reduce ? 0 : 200 + i * 160);
+                            });
+                            countTo('fCalls', 47, 1100);
+                            countTo('fConv', 23, 1100);
+                            countTo('fCpc', 38, 1100);
+                            figIO.unobserve(e.target);
+                        }
+                    });
+                }, {
+                    threshold: 0.3
+                });
+                if (fig) figIO.observe(fig);
+
+                /* ROI */
+                var leads = document.getElementById('leads'),
+                    close = document.getElementById('close'),
+                    value = document.getElementById('value');
+
+                function money(n) {
+                    return '$' + Math.round(n).toLocaleString();
+                }
+
+                function calc() {
+                    var L = +leads.value,
+                        C = +close.value / 100,
+                        V = +value.value;
+                    document.getElementById('leadsV').textContent = L.toLocaleString();
+                    document.getElementById('closeV').textContent = (+close.value) + '%';
+                    document.getElementById('valueV').textContent = money(V);
+                    var curRev = L * C * V;
+                    var newClose = Math.min(C * 1.25, 0.42);
+                    var projClients = L * 1.15 * newClose,
+                        projRev = projClients * V,
+                        add = Math.max(projRev - curRev, 0);
+                    document.getElementById('curRev').textContent = money(curRev);
+                    document.getElementById('projRev').textContent = money(projRev);
+                    document.getElementById('addRev').textContent = money(add);
+                    document.getElementById('yrRev').textContent = money(add * 12);
+                    document.getElementById('addClients').textContent = '+' + Math.max(Math.round(projClients - L * C), 0) + ' extra clients per month';
+                }
+                [leads, close, value].forEach(function(s) {
+                    s.addEventListener('input', calc);
+                });
+                calc();
+
+                /* testimonials */
+                var items = document.querySelectorAll('.testi-item'),
+                    dotsWrap = document.getElementById('testiDots'),
+                    idx = 0,
+                    timer;
+                items.forEach(function(_, i) {
+                    var d = document.createElement('button');
+                    d.setAttribute('aria-label', 'Testimonial ' + (i + 1));
+                    if (i === 0) d.classList.add('on');
+                    d.addEventListener('click', function() {
+                        go(i);
+                        restart();
+                    });
+                    dotsWrap.appendChild(d);
+                });
+                var dots = dotsWrap.querySelectorAll('button');
+
+                function go(n) {
+                    items[idx].classList.remove('on');
+                    dots[idx].classList.remove('on');
+                    idx = n;
+                    items[idx].classList.add('on');
+                    dots[idx].classList.add('on');
+                }
+
+                function restart() {
+                    if (reduce) return;
+                    clearInterval(timer);
+                    timer = setInterval(function() {
+                        go((idx + 1) % items.length);
+                    }, 5500);
+                }
+                restart();
+
+                /* pricing toggle */
+                var sw = document.getElementById('billSwitch'),
+                    annual = false;
+
+                function setBilling(on) {
+                    annual = on;
+                    sw.classList.toggle('on', on);
+                    sw.setAttribute('aria-checked', on);
+                    document.getElementById('mLab').style.color = on ? 'var(--gray)' : 'var(--ink)';
+                    document.getElementById('aLab').style.color = on ? 'var(--ink)' : 'var(--gray)';
+                    document.querySelectorAll('.plan .pp span[data-m]').forEach(function(s) {
+                        s.textContent = '$' + (+(on ? s.getAttribute('data-a') : s.getAttribute('data-m'))).toLocaleString();
+                    });
+                }
+                sw.addEventListener('click', function() {
+                    setBilling(!annual);
+                });
+                sw.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setBilling(!annual);
+                    }
+                });
+
+                /* faq */
+                document.querySelectorAll('.faq-q').forEach(function(q) {
+                    q.addEventListener('click', function() {
+                        var item = q.parentElement,
+                            a = item.querySelector('.faq-a'),
+                            open = item.classList.toggle('open');
+                        a.style.maxHeight = open ? a.scrollHeight + 'px' : 0;
+                    });
+                });
+
+                /* contact form */
+                var form = document.getElementById('leadForm'),
+                    msg = document.getElementById('formMsg');
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    var name = document.getElementById('f-name'),
+                        email = document.getElementById('f-email');
+                    [name, email].forEach(function(f) {
+                        f.classList.remove('err');
+                    });
+                    msg.textContent = '';
+                    if (!name.value.trim()) {
+                        name.classList.add('err');
+                        msg.textContent = 'Please add your name.';
+                        name.focus();
+                        return;
+                    }
+                    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+                        email.classList.add('err');
+                        msg.textContent = 'Please enter a valid work email.';
+                        email.focus();
+                        return;
+                    }
+                    /* front-end demo only — replace with your GoHighLevel inbound webhook to capture leads */
+                    form.style.display = 'none';
+                    document.getElementById('formOk').style.display = 'block';
+                });
+            })();
+
+        })();
+
+        /* ===== single-file hash router ===== */
+        (function() {
+            var reduceMo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var ROUTES = {
+                'privacy-policy': 'Privacy Policy — Client Growth Portal',
+                'refund-policy': 'Refund & Delivery Policy — Client Growth Portal'
+            };
+            var HOME_TITLE = 'Client Growth Portal — Call tracking, conversion tracking & GoHighLevel, done for you';
+            var views = document.querySelectorAll('[data-view]');
+
+            function showView(name) {
+                views.forEach(function(v) {
+                    v.classList.toggle('active', v.getAttribute('data-view') === name);
+                });
+            }
+
+            function route() {
+                var h = (location.hash || '').replace(/^#\/?/, '');
+                if (ROUTES[h]) {
+                    showView(h);
+                    document.title = ROUTES[h];
+                    window.scrollTo(0, 0);
+                } else {
+                    showView('home');
+                    document.title = HOME_TITLE;
+                    if (h) {
+                        var el = document.getElementById(h);
+                        if (el) {
+                            requestAnimationFrame(function() {
+                                el.scrollIntoView({
+                                    behavior: reduceMo ? 'auto' : 'smooth'
+                                });
+                            });
+                            return;
+                        }
+                    }
+                    window.scrollTo(0, 0);
+                }
+            }
+            window.addEventListener('hashchange', route);
+            route();
+        })();
+    </script>
+</body>
+
+</html>
